@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Project Organizer</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main>
+    <div id="organizer-workspace">
+    <h1>Smart Project Organizer</h1>
+    <nav class="workspace-nav" aria-label="Organizer workspaces">
+      <button type="button" data-page="wedding" data-workspace="project" aria-pressed="true">Project</button>
+      <button type="button" data-page="sequences" data-workspace="sequences" aria-pressed="false">Sequences</button>
+      <button type="button" data-page="sort" data-workspace="media" aria-pressed="false">Media</button>
+    </nav>
+    <nav id="project-nav" class="workspace-subnav" aria-label="Project tools">
+      <button type="button" data-page="wedding" aria-pressed="true">Setup</button>
+      <button type="button" data-page="browser" aria-pressed="false">Browse Bins</button>
+    </nav>
+    <nav id="media-nav" class="workspace-subnav" aria-label="Media tools" hidden>
+      <button type="button" data-page="sort" aria-pressed="true">Sort Media</button>
+      <button type="button" data-page="health" aria-pressed="false">Health</button>
+      <button type="button" data-page="offline" aria-pressed="false">Offline</button>
+    </nav>
+    <section id="page-wedding">
+      <div class="task-group">
+        <h2>Project Setup</h2>
+        <p class="intro">Create bins from the wedding preset or enter your own names.</p>
+        <button id="create" type="button">Create Bins</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="task-group">
+        <h2>Selected Project Items</h2>
+        <p class="intro">Select clips in Premiere to move them to an existing bin.</p>
+        <div class="toolbar">
+          <button type="button" id="wedding-move">Move To</button>
+          <button type="button" id="wedding-clipboard-toggle" aria-expanded="false" aria-controls="wedding-clipboard">Clipboard</button>
+        </div>
+        <div id="wedding-clipboard" class="toolbar" hidden>
+          <button type="button" id="wedding-cut">Cut</button>
+          <button type="button" id="wedding-copy" title="Re-import the selected source files">Copy</button>
+          <button type="button" id="wedding-paste">Paste To</button>
+        </div>
+      </div>
+    </section>
+    <section id="page-sequences" hidden>
+      <h2 class="page-heading">Sequence Manager</h2>
+      <div class="toolbar">
+        <input id="sequence-search" type="search" aria-label="Search sequences" placeholder="Search sequences">
+        <select id="sequence-filter" aria-label="Sequence filter">
+          <option value="All" selected>All</option><option value="Main">Main</option><option value="Nested">Nested</option><option value="9×16">9×16</option><option value="1×1">1×1</option>
+        </select>
+        <button id="sequence-refresh" type="button">Refresh</button>
+      </div>
+      <div class="toolbar">
+        <button id="sequences-remove" type="button" disabled>Remove Selected</button>
+        <button id="sequences-export" type="button" disabled>Queue Export</button>
+      </div>
+      <div id="sequences-confirm" class="task-group" hidden></div>
+      <div id="sequence-results" class="results"></div>
+    </section>
+    <section id="page-browser" hidden>
+      <div class="toolbar">
+        <button id="bin-root" type="button">Root</button><button id="bin-up" type="button">Up</button>
+        <button id="bin-refresh" type="button">Refresh</button><button id="bin-layout" type="button">Grid</button>
+      </div>
+      <p id="bin-location" class="intro"></p>
+      <div class="toolbar">
+        <input id="bin-name" aria-label="New bin name" placeholder="New bin name">
+        <button id="bin-create" type="button">Create Bin Here</button>
+        <button id="bin-number-children" type="button">Number Sub-bins</button>
+      </div>
+      <div class="toolbar">
+        <input id="bin-search" type="search" aria-label="Search project items" placeholder="Search project items">
+        <select id="bin-filter" aria-label="Project item filter"><option value="All" selected>All</option><option value="Folder">Folder</option><option value="Media">Media</option><option value="Sequences">Sequences</option></select>
+        <label><input id="bin-recursive" type="checkbox"> Search subfolders</label>
+      </div>
+      <div class="toolbar">
+        <button id="bin-move" type="button">Move To</button>
+        <button id="browser-actions-toggle" type="button" aria-expanded="false" aria-controls="browser-actions">More Actions</button>
+      </div>
+      <div id="browser-actions" hidden>
+        <div class="toolbar">
+          <button id="bin-all" type="button">Select Visible</button><button id="bin-clear" type="button">Clear</button>
+          <button id="bin-cut" type="button">Cut</button><button id="bin-copy" type="button">Copy as New Media</button>
+          <button id="bin-paste" type="button">Paste To</button>
+        </div>
+        <div class="toolbar">
+          <select id="bin-destination" aria-label="Destination bin"></select>
+          <button id="bin-merge" type="button">Merge Contents</button>
+        </div>
+        <div class="toolbar">
+          <button id="bin-undo" type="button">Undo</button><button id="bin-redo" type="button">Redo</button>
+          <button id="bin-revert" type="button">Revert Session Moves</button>
+        </div>
+      </div>
+      <button id="bin-import-open" type="button">Import into This Bin</button>
+      <section id="bin-import-panel" hidden aria-label="Import into this bin">
+        <p id="bin-import-target" class="intro"></p>
+        <div class="toolbar">
+          <button id="bin-import-source" type="button">Choose Source Folder</button>
+          <button id="bin-import-up" type="button" disabled>Up</button>
+        </div>
+        <p id="bin-import-path" class="intro"></p>
+        <div class="bin-import-columns">
+          <div><h3>Folders</h3><div id="bin-import-folders" class="results"></div></div>
+          <div><h3>Files</h3><div id="bin-import-files" class="results"></div></div>
+        </div>
+        <div class="toolbar">
+          <button id="bin-import-submit" type="button" disabled>Import Selected</button>
+          <button id="bin-import-clear" type="button" disabled>Clear Selection</button>
+          <button id="bin-import-close" type="button">Close</button>
+        </div>
+      </section>
+      <div id="bin-results" class="results"></div>
+    </section>
+    <section id="page-sort" hidden>
+      <div class="task-group">
+        <h2>Wedding Auto Sort</h2>
+        <p class="intro">Group footage, audio, overlays and adjustment layers.</p>
+        <button id="sort" type="button">Auto Sort</button>
+        <p id="sort-status" role="status" aria-live="polite"></p>
+        <ul id="review" hidden></ul>
+      </div>
+      <div class="task-group">
+        <h2>Sort by Media Type</h2>
+        <label for="sort-category">Category</label>
+        <select id="sort-category" aria-label="Media category">
+        <option value="All" selected>All</option><option value="Footage">Footage</option><option value="Audio">Audio</option><option value="Graphics">Graphics</option>
+        <option value="Images">Images</option><option value="Sequences">Sequences</option><option value="Exports">Exports</option><option value="Archive">Archive</option><option value="Other">Other</option>
+      </select>
+      <p><label><input type="checkbox" id="sort-preserve" checked> Preserve existing folder hierarchies</label></p>
+      <div class="toolbar">
+        <button type="button" id="sort-preview">Preview</button>
+        <button type="button" id="sort-apply" disabled>Apply Sort</button>
+        <button type="button" id="sort-undo">Undo Last Sort</button>
+        <button type="button" id="sort-undo-all">Undo All Recent Sorts</button>
+      </div>
+      </div>
+    </section>
+    <section id="page-offline" hidden>
+      <h2 class="page-heading">Offline Media</h2>
+      <div class="toolbar">
+        <button id="offline-refresh" type="button">Refresh</button>
+        <button id="offline-select-all" type="button" disabled>Select All</button>
+        <button id="offline-link" type="button" disabled>Link Media</button>
+        <button id="offline-move" type="button" disabled>Move To</button>
+        <button id="offline-remove" type="button" disabled>Remove Selected</button>
+      </div>
+      <div id="offline-confirm" class="task-group" hidden></div>
+      <div id="offline-results" class="results"></div>
+    </section>
+    <section id="page-health" hidden>
+      <h2 class="page-heading">Media Health</h2>
+      <button id="health-scan" type="button">Scan Project</button>
+      <button id="health-save" type="button" disabled>Save Report</button>
+      <div id="health-results" class="results"></div>
+    </section>
+    <section id="ceremony-picker" hidden aria-labelledby="ceremony-picker-title">
+      <h2 id="ceremony-picker-title">Choose a destination bin</h2>
+      <p id="ceremony-picker-count" class="intro"></p>
+      <div class="toolbar">
+        <button type="button" id="destination-all">All Bins</button>
+        <button type="button" id="destination-browse">Browse Folders</button>
+      </div>
+      <input id="destination-search" type="text" placeholder="Find a bin, e.g. तिलक" aria-label="Search all destination bins">
+      <p id="destination-path" class="intro"></p>
+      <div id="ceremony-picker-results" class="results"></div>
+      <button type="button" id="ceremony-picker-cancel">Cancel</button>
+    </section>
+    <p id="tool-status" role="status" aria-live="polite"></p>
+    </div>
+    <section id="create-bin-dialog" role="region" aria-labelledby="create-bin-title" hidden>
+      <div class="create-bin-card">
+        <h2 id="create-bin-title">Create Bins</h2>
+        <div id="create-bin-modes" class="toolbar">
+          <button id="create-wedding-mode" type="button">Create Wedding</button>
+          <button id="create-manual-mode" type="button">Manual Name</button>
+          <button id="create-music-from-video" type="button">Create Music Bins from Video</button>
+          <button id="create-video-from-music" type="button">Create Video Bins from Music</button>
+        </div>
+        <div id="create-wedding-options" hidden>
+          <label for="wedding-bin-type">Create for</label>
+          <select id="wedding-bin-type">
+            <option value="both">Video and Music</option>
+            <option value="video">Video Only</option>
+            <option value="music">Music Only</option>
+          </select>
+          <div class="counts">
+            <label for="video-count">Video bins<select id="video-count"></select></label>
+            <label for="music-count">Music bins<select id="music-count"></select></label>
+          </div>
+          <div class="library-head">
+            <h2>Ceremony Library</h2><span>Video</span><span>Music</span>
+          </div>
+          <div id="library" aria-label="Ceremony Library"></div>
+          <div class="toolbar">
+            <button id="create-wedding-confirm" type="button">Create Selected Bins</button>
+            <button id="add-program" type="button" aria-expanded="false" aria-controls="add-program-fields">Add Program</button>
+          </div>
+          <button id="add-project-programs" type="button" aria-controls="project-program-picker">Add from Project Bins</button>
+          <div id="project-program-picker" hidden>
+            <div id="project-program-list" class="results" aria-label="Programs from project bins"></div>
+            <button id="save-project-programs" type="button" disabled>Add Selected Programs</button>
+            <button id="cancel-project-programs" type="button">Cancel</button>
+          </div>
+          <div id="add-program-fields" hidden>
+            <label for="program-name">Program name</label>
+            <input id="program-name" type="text" maxlength="100">
+            <button id="save-program" type="button">Save Program</button>
+          </div>
+        </div>
+        <div id="create-manual-options" hidden>
+          <label for="manual-bin-type">Create in</label>
+          <select id="manual-bin-type">
+            <option value="numbered" selected>Media bins · numbered</option>
+            <option value="current">Current Premiere Bin · names only</option>
+            <option value="root">Project Root · names only</option>
+          </select>
+          <div id="manual-bin-order">
+            <div class="toolbar" role="group" aria-label="Media bins to create">
+              <label><input id="manual-create-video" type="checkbox" checked> Video</label>
+              <label><input id="manual-create-music" type="checkbox" checked> Music</label>
+            </div>
+            <label for="manual-bin-position">Insert at number</label>
+            <input id="manual-bin-position" type="number" min="1" placeholder="Blank = add at end">
+          </div>
+          <label for="manual-bin-names">Bin names (one per line)</label>
+          <textarea id="manual-bin-names" rows="6" placeholder="Game&#10;Sequence&#10;Dashboard"></textarea>
+          <button id="create-manual-confirm" type="button">Create Named Bins</button>
+        </div>
+        <p id="create-bin-status" role="status" aria-live="polite"></p>
+        <div class="toolbar">
+          <button id="create-bin-back" type="button" hidden>Back</button>
+          <button id="create-bin-close" type="button">Cancel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="panel.js"></script>
+</body>
+</html>

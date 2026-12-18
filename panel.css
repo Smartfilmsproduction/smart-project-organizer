@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+  color: #ffffff;
+  background: #202020;
+  font: 13px Arial, sans-serif;
+}
+main { padding: 16px; }
+h1 { font: 700 20px Arial, sans-serif; line-height: 1.25; margin: 0 0 5px; }
+h2 { font-size: 13px; margin: 0; }
+.intro { color: #cccccc; margin: 6px 0 12px; line-height: 1.4; }
+.counts, .actions { display: flex; flex-direction: row; margin: 8px 0 12px; }
+.counts label { display: flex; flex-direction: column; align-items: flex-start; width: 48%; margin-right: 6px; }
+.counts select { margin-top: 6px; width: 100%; }
+.library-head, .event { display: flex; align-items: center; padding: 7px 8px; }
+.library-head { color: #ffffff; border-bottom: 1px solid #444444; }
+.library-head h2, .event-name { flex: 1; }
+.library-head span, .event label { width: 48px; text-align: center; }
+#library { height: 245px; overflow: auto; background: #101010; }
+.event { border-bottom: 1px solid #333333; min-height: 25px; }
+.event input { accent-color: #cccccc; margin: 0; }
+select {
+  color: #ffffff;
+  background: #333333;
+  border: 1px solid #444444;
+  border-radius: 4px;
+  min-height: 32px;
+  padding: 4px 9px;
+}
+/* Premiere draws the button face. Avoid a second painted box behind it. */
+button {
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  min-height: 32px;
+  padding: 4px 9px;
+  margin: 0 8px 5px 0;
+  font-weight: bold;
+}
+button:disabled { opacity: .55; }
+#status:not(:empty) { margin-top: 12px; color: #00ff88; }
+#review { max-height: 150px; overflow: auto; padding-left: 18px; }
+[hidden] { display: none !important; }
+nav { display: flex; flex-direction: row; flex-wrap: wrap; margin: 12px 0; }
+nav button { margin-right: 5px; }
+.toolbar { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+.toolbar select, .toolbar input { margin-right: 6px; }
+input[type="search"], input:not([type]) {
+  color: #ffffff;
+  background: #111111;
+  border: 1px solid #444444;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.results { max-height: 270px; overflow: auto; background: #101010; }
+.result { border-bottom: 1px solid #333333; padding: 8px 0; }
+.result small { display: block; color: #cccccc; margin: 3px 0 5px; }
+.result button { min-height: 27px; }
+.results.grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+.results.grid .result { width: 46%; padding: 5px; border: 1px solid #333333; margin: 0 4px 4px 0; }
+#tool-status { color: #00ff88; }
+#ceremony-picker-results { max-height: 380px; }
+#ceremony-picker-results h2 { margin: 10px 0 5px; color: #ffffff; }
+#ceremony-picker-results button { display: block; width: 100%; text-align: left; }
+.create-bin-card {
+  background: #202020;
+  border: 1px solid #444444;
+  padding: 12px;
+}
+#create-bin-title { font-size: 17px; margin-bottom: 8px; }
+#create-wedding-options #library { height: 155px; }
+#manual-bin-names {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  margin: 6px 0 10px;
+  padding: 6px;
+  color: #ffffff;
+  background: #111111;
+  border: 1px solid #444444;
+}
+#create-bin-status { color: #dddddd; }
+.workspace-nav {
+  margin: 12px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #4b5557;
+}
+.workspace-nav button { min-width: 76px; margin: 0 6px 4px 0; }
+nav button[aria-pressed="true"] { color: #bbf3ef; text-decoration: underline; }
+.workspace-subnav { margin: 2px 0 12px; }
+.workspace-subnav button { min-height: 27px; }
+.task-group {
+  margin: 0 0 12px;
+  padding: 12px;
+  background: #17191a;
+  border: 1px solid #363c3d;
+  border-radius: 5px;
+}
+.task-group h2, .page-heading { color: #b6e2df; font-size: 14px; }
+.page-heading { margin-bottom: 8px; }
+.task-group .intro { margin-bottom: 8px; }
+.task-group label { margin-right: 6px; }
+#sort-status:empty, #status:empty, #tool-status:empty { display: none; }
+#sort-status { color: #b6e2df; }
+#browser-actions { margin: 0 0 8px; padding: 6px 9px; background: #17191a; border: 1px solid #363c3d; }
+
+#offline-results .result {
+  overflow-wrap: anywhere;
+}
+
+.bin-import-columns { display: flex; gap: 8px; }
+.bin-import-columns > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#bin-import-folders button { display: block; max-width: 100%; text-align: left; white-space: normal; }
+#bin-import-files label { display: block; }
+#bin-import-path, #bin-import-target { overflow-wrap: anywhere; }
